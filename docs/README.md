@@ -102,6 +102,33 @@ If you are satisfied check the results with a markdown editor like VSCode. All i
 
 1. Interesting [forks](https://github.com/SjoerdV/ConvertOneNote2MarkDown/network/members) have been developed you might want to take a look at. Especially the one for an Obsidian target made by @rab-bit.
 
+### Fork GuiyomeH - Using MHT files instead of Word
+
+The script mainly fails with Word conversion (maybe because of trial mode). A new script ``ConvertOneNote2MarkDownUsingMht.ps1`` has been created to use MHT files instead of Word as an intermediate step.
+
+This is done by the following steps:
+
+1. Export OneNote page to ``.mht`` file;
+2. Reformat ``.mht`` file;
+3. Convert formated file in ``html`` file;
+4. Use Pandoc to convert to ``.md`` file.
+
+#### Install
+
+See previous install steps. In addition, install Python (if not already available on system).
+
+Install requirements in [./src/requirements.txt](./src/requirements.txt).
+
+#### Usage
+
+Same as ``ConvertOneNote2MarkDown.ps1``.
+
+#### Known issues
+
+* Images needs to be loaded in OneNote (open and scroll each page manually) to be converted.
+* Some URL with ``?something=someotherthing`` fails to be decoded. The only workaround found is to fix the URL in the OneNote page.
+* Some (few) pages could not be converted. They need to be processed manually.
+
 ### Changelog
 
 All notable changes to this project will be documented in this file.
